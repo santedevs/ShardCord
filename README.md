@@ -1,104 +1,68 @@
-# 💎 ShardCord
+# SandCord
 
-**A customizable Discord client modification.**
+A lightweight, zero-dependency Discord client mod and theme manager inspired by Vencord. **SandCord** injects a native **Themes** tab straight into Discord User Settings with built-in themes, a visual custom theme builder, live Quick CSS, and hot-reloading `.theme.css` files.
 
-**Your Discord. Your way.**
+## Features
 
----
+- **Native Discord Settings Tabs** — Adds a **SANDCORD** section inside Discord User Settings (including the new 2025/2026 sidebar) with **Themes** and **Updates** tabs (plus **`Ctrl+Shift+T`** quick drawer anywhere).
+- **Full-App Themes (6 Built-in)** — *Midnight Sand*, *AMOLED Void*, *Ocean Glass*, *Catppuccin Mocha*, *Nordic Frost*, and *Rose Pine* targeting both legacy Discord variables and Visual Refresh / Mana tokens plus structural app containers.
+- **Updates & More Tab** — Check for updates (local or custom remote JSON URL), view Discord/Electron/Node diagnostics, open Themes/Data folders, export/import backups, reload Discord, or reset settings.
+- **Custom Themes Support** — Create custom `.theme.css` themes directly in Discord, import `.css` files, duplicate & edit built-in themes, or drop files into `%APPDATA%\SandCord\themes` with automatic live hot-reload.
+- **Visual Theme Builder** — Pick colors, optional background image URL with blur & dim sliders, preview live, and save straight to a `.theme.css` file.
+- **Quick CSS** — Instant live CSS editor stacked on top of active themes.
+- **Zero External Dependencies** — Pure Node.js Electron ASAR packer, main-process injector, preload bridge, and renderer UI.
 
-## ✨ Features
+## Install onto Discord
 
-- 🎨 **Custom Themes** – Personalize Discord with custom CSS and themes.
-- 🔌 **Plugins** – Extend Discord with additional functionality.
-- ⚙️ **Customization** – Customize your Discord experience.
-- 🚀 **Performance** – Lightweight and optimized design.
-- 🧩 **Modular** – Enable or disable features whenever you want.
-- 🔓 **Open Source** – Community-driven and transparent development.
+### Option 1: Double-click launcher
+1. Run **`Install-SandCord.bat`** (closes Discord, backs up `app.asar`, installs SandCord, and creates `%APPDATA%\SandCord\themes`).
+2. Start Discord.
+3. Open **User Settings → Themes** (or press **`Ctrl+Shift+T`**).
 
----
+### Option 2: CLI
+```powershell
+node installer/cli.js status             # Inspect detected Discord installs
+node installer/cli.js install --chain    # Install on top of current app.asar
+node installer/cli.js install --force    # Use original backup if another mod is present
+node installer/cli.js uninstall          # Restore original Discord app.asar
+node installer/cli.js build              # Build dist/app.asar only
+```
 
-## 📸 Preview
+> **Note:** When installing onto a Discord folder that already has another client mod (such as `casacord.app.asar`), `--chain` keeps that mod's backup untouched and chains SandCord on top, while `--force` boots Discord's original archive directly.
 
-*Screenshots coming soon.*
+## Uninstall
+Double-click **`Uninstall-SandCord.bat`** or run:
+```powershell
+node installer/cli.js uninstall
+```
 
----
+## Custom Themes
+Themes are stored in:
+```
+%APPDATA%\SandCord\themes\
+```
+Double-click **`Open-Themes-Folder.bat`** or click **Open Folder** inside **Settings → Themes**. Any `.css` or `.theme.css` file uses standard BetterDiscord/Vencord metadata headers:
 
-## 🔌 Plugin System
+```css
+/**
+ * @name My Custom Theme
+ * @author You
+ * @version 1.0.0
+ * @description Custom colors for Discord
+ * @accent #e5b869
+ * @preview #111111,#1a1a1a,#262626,#e5b869
+ */
 
-ShardCord aims to provide a flexible plugin system that allows developers to extend Discord with custom functionality.
+:root {
+  --brand-500: #e5b869;
+  --background-primary: #1a1816;
+}
+```
 
-Planned capabilities:
+## Browser Preview
+Open `preview/index.html` in a browser to test the SandCord **Themes** tab, Visual Builder, and Quick CSS without restarting Discord.
 
-- Community-made plugins.
-- Plugin management.
-- Easy plugin configuration.
-- Developer-friendly plugin API.
-
----
-
-## 🎨 Themes
-
-Make Discord look the way you want.
-
-Planned capabilities:
-
-- Custom CSS themes.
-- Theme manager.
-- Community themes.
-- Customization options.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Initial release
-- [ ] Discord client integration
-- [ ] Plugin system
-- [ ] Plugin manager
-- [ ] Custom theme support
-- [ ] Theme manager
-- [ ] Settings interface
-- [ ] Plugin developer API
-- [ ] Community plugin repository
-- [ ] Auto-updater
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-- Report bugs through GitHub Issues.
-- Suggest new features.
-- Submit pull requests.
-- Help improve documentation.
-
-Every contribution helps make ShardCord better!
-
----
-
-## ⚠️ Disclaimer
-
-ShardCord is an independent, community-driven project.
-
-ShardCord is not affiliated with, endorsed by, or officially connected to Discord Inc. or Vencord.
-
-Discord is a trademark of Discord Inc.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-# 💎 ShardCord
-
-**Customize. Extend. Enjoy.**
-
-Made with ❤️ by the ShardCord community.
-
-</div>
+## Build & Verify
+```powershell
+node test/verify.js
+```

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SandCord — Interactive Discord Settings Preview</title>
+  <link rel="stylesheet" href="../src/renderer/sandcord.css" />
+  <style>
+    :root {
+      --background-primary: #313338;
+      --background-secondary: #2b2d31;
+      --background-secondary-alt: #232428;
+      --background-tertiary: #1e1f22;
+      --text-normal: #dbdee1;
+      --text-muted: #949ba4;
+      --header-primary: #f2f3f5;
+      --brand-500: #5865f2;
+      --text-link: #00a8fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--background-tertiary);
+      color: var(--text-normal);
+    }
+
+    .mock-app {
+      display: grid;
+      grid-template-columns: 72px 240px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .mock-rail {
+      background: var(--background-tertiary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-right: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .mock-guild {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--background-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--header-primary);
+      cursor: pointer;
+      transition: border-radius 0.15s ease, background 0.15s ease;
+    }
+
+    .mock-guild.active, .mock-guild:hover {
+      border-radius: 16px;
+      background: var(--brand-500);
+      color: #16120c;
+    }
+
+    .mock-sidebar {
+      background: var(--background-secondary);
+      padding: 18px 10px;
+      overflow-y: auto;
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mock-cat {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 12px 0 4px 0;
+    }
+
+    .mock-tab {
+      display: flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mock-tab:hover {
+      background: rgba(255,255,255,0.06);
+      color: var(--text-normal);
+    }
+
+    .mock-tab[aria-selected="true"] {
+      background: rgba(255,255,255,0.1);
+      color: var(--header-primary);
+    }
+
+    .mock-content {
+      background: var(--background-primary);
+      padding: 36px 40px;
+      overflow-y: auto;
+    }
+
+    .mock-card {
+      max-width: 680px;
+      background: var(--background-secondary);
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .mock-card h2 {
+      margin: 0 0 8px 0;
+      color: var(--header-primary);
+    }
+
+    .mock-link {
+      color: var(--text-link);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-app">
+    <div class="mock-rail">
+      <div class="mock-guild active">S</div>
+      <div class="mock-guild">D</div>
+      <div class="mock-guild">C</div>
+    </div>
+
+    <nav class="mock-sidebar" role="tablist" aria-label="User Settings">
+      <div class="mock-cat">User Settings</div>
+      <div class="mock-tab" role="tab" aria-selected="true">My Account</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Profiles</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Accessibility</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Appearance</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Voice &amp; Video</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Chat</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Keybinds</div>
+      <div class="mock-tab" role="tab" aria-selected="false">Developer</div>
+      <div class="mock-tab" role="tab" aria-selected="false" style="color:#f87171;">Log Out</div>
+    </nav>
+
+    <main class="mock-content">
+      <div class="mock-card" id="default-account-pane">
+        <h2>My Account</h2>
+        <p style="color:var(--text-muted);line-height:1.5;">
+          This is an interactive preview simulating Discord's User Settings modal.
+          Click <strong>SandCord → Themes</strong> in the left sidebar (or press <strong>Ctrl+Shift+T</strong>)
+          to browse built-in themes, build a custom theme visually, or write live Quick CSS.
+        </p>
+        <p><a class="mock-link" href="#" onclick="document.querySelector('[data-sandcord-tab=themes]')?.click(); return false;">Open SandCord Themes tab →</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Mock switching between Discord's built-in tabs
+    const sidebar = document.querySelector(".mock-sidebar");
+    const defaultPane = document.getElementById("default-account-pane");
+    sidebar.addEventListener("click", (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab || tab.hasAttribute("data-sandcord-tab")) return;
+      sidebar.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute("aria-selected", "false"));
+      tab.setAttribute("aria-selected", "true");
+      defaultPane.querySelector("h2").textContent = tab.textContent.trim();
+    });
+  </script>
+  <script src="../src/renderer/sandcord-plugins.js"></script>
+  <script src="../src/renderer/sandcord.js"></script>
+</body>
+</html>

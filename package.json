@@ -1,0 +1,26 @@
+{
+  "name": "shardcord",
+  "version": "2.0.0",
+  "description": "ShardCord — lightweight, fast blue-themed Discord client mod with themes, plugins, DM categories, and real auto-updates",
+  "main": "installer/cli.js",
+  "scripts": {
+    "build": "node installer/cli.js build",
+    "release": "node installer/release.js",
+    "install-discord": "node installer/cli.js install",
+    "uninstall-discord": "node installer/cli.js uninstall",
+    "status": "node installer/cli.js status",
+    "test": "node test/verify.js"
+  },
+  "keywords": [
+    "discord",
+    "shardcord",
+    "themes",
+    "plugins",
+    "auto-update",
+    "electron"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
