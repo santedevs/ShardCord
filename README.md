@@ -2,6 +2,12 @@
 
 A lightweight, zero-dependency Discord client mod and theme manager inspired by Vencord. **ShardCord** injects a native **Themes** tab straight into Discord User Settings with built-in themes, a visual custom theme builder, live Quick CSS, and hot-reloading `.theme.css` files.
 
+## ⚠️ Keep in Mind
+
+ShardCord is currently in **BETA** and is not intended for everyday use. Use it at your own risk.
+
+**Note:** Don't worry about the missing `.bat` and `.exe` files. They will be included in the official release.
+
 ## Features
 
 - **Native Discord Settings Tabs** — Adds a **SHARDCORD** section inside Discord User Settings (including the new 2025/2026 sidebar) with **Themes** and **Updates** tabs (plus **`Ctrl+Shift+T`** quick drawer anywhere).
@@ -31,16 +37,21 @@ node installer/cli.js build              # Build dist/app.asar only
 > **Note:** When installing onto a Discord folder that already has another client mod (such as `casacord.app.asar`), `--chain` keeps that mod's backup untouched and chains ShardCord on top, while `--force` boots Discord's original archive directly.
 
 ## Uninstall
+
 Double-click **`Uninstall-ShardCord.bat`** or run:
+
 ```powershell
 node installer/cli.js uninstall
 ```
 
 ## Custom Themes
+
 Themes are stored in:
+
 ```
 %APPDATA%\ShardCord\themes\
 ```
+
 Double-click **`Open-Themes-Folder.bat`** or click **Open Folder** inside **Settings → Themes**. Any `.css` or `.theme.css` file uses standard BetterDiscord/Vencord metadata headers:
 
 ```css
@@ -60,9 +71,11 @@ Double-click **`Open-Themes-Folder.bat`** or click **Open Folder** inside **Sett
 ```
 
 ## Browser Preview
+
 Open `preview/index.html` in a browser to test the ShardCord **Themes** tab, Visual Builder, and Quick CSS without restarting Discord.
 
 ## Build & Verify
+
 ```powershell
 node test/verify.js
 ```
